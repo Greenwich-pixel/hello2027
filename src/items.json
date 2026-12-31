@@ -1,0 +1,8 @@
+[
+  {"id":"book","name":"书","room":"电脑室","slot":"电脑桌左","pickable":true,"throwable":true,"goal":true},
+  {"id":"mouse","name":"鼠标","room":"电脑室","slot":"电脑桌右","pickable":true,"throwable":true,"goal":true},
+  {"id":"pillow","name":"枕头","room":"卧室","slot":"床","pickable":true,"throwable":true,"goal":true},
+  {"id":"cup","name":"杯","room":"厨房","slot":"橱柜","pickable":true,"throwable":true,"goal":true},
+  {"id":"remote","name":"遥控器","room":"客厅","slot":"沙发","pickable":true,"throwable":true,"goal":true},
+  {"id":"towel","name":"浴巾","room":"浴室","slot":"挂钩","pickable":true,"throwable":true,"goal":true}
+]

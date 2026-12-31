@@ -1,0 +1,73 @@
+{
+  "notes": [
+    {
+      "id": "desk-note",
+      "name": "桌边的留言",
+      "x": 8.75,
+      "y": 9.25,
+      "w": 0.7,
+      "h": 0.55,
+      "readRange": 1.25,
+      "reading": {
+        "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 100\"><rect width=\"240\" height=\"100\" rx=\"14\" fill=\"#fbe4b8\"/><circle cx=\"192\" cy=\"23\" r=\"13\" fill=\"#ffbc72\"/><path stroke=\"#ae684e\" stroke-width=\"5\" d=\"M20 83H220\"/><rect x=\"60\" y=\"12\" width=\"92\" height=\"54\" rx=\"5\" fill=\"#393858\"/><rect x=\"66\" y=\"18\" width=\"80\" height=\"40\" rx=\"3\" fill=\"#80c2d7\"/><path stroke=\"#393858\" stroke-width=\"7\" d=\"M106 64V81M85 80H127\"/><rect x=\"155\" y=\"54\" width=\"32\" height=\"27\" rx=\"6\" fill=\"#c66b56\"/><circle cx=\"188\" cy=\"66\" r=\"8\" stroke=\"#c66b56\" fill=\"none\" stroke-width=\"5\"/></svg>",
+        "text": "昨晚看书看到一半，合上书就去睡了。今天电脑桌上怎么只剩下键盘了？"
+      }
+    },
+    {
+      "id": "sofa-note",
+      "name": "沙发上的便签",
+      "x": 23.25,
+      "y": 11,
+      "w": 0.7,
+      "h": 0.55,
+      "readRange": 1.25,
+      "reading": {
+        "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 100\"><rect width=\"240\" height=\"100\" rx=\"14\" fill=\"#fbe4b8\"/><circle cx=\"192\" cy=\"23\" r=\"13\" fill=\"#ffbc72\"/><path stroke=\"#ae684e\" stroke-width=\"5\" d=\"M20 83H220\"/><rect x=\"43\" y=\"26\" width=\"154\" height=\"53\" rx=\"12\" fill=\"#36776e\"/><rect x=\"55\" y=\"50\" width=\"130\" height=\"19\" rx=\"6\" fill=\"#78b3a3\"/><rect x=\"62\" y=\"33\" width=\"30\" height=\"21\" rx=\"4\" fill=\"#ffd172\"/><rect x=\"147\" y=\"32\" width=\"30\" height=\"22\" rx=\"4\" fill=\"#e88b66\"/></svg>",
+        "text": "昨晚窝在沙发里看电影，关掉电视时还拿着遥控器。后来我把它带到哪儿去了？"
+      }
+    }
+  ],
+  "items": {
+    "书": {
+      "id": "book",
+      "w": 0.55,
+      "h": 0.675,
+      "range": 1,
+      "readRange": 1.25,
+      "reading": {
+        "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 100\"><rect width=\"240\" height=\"100\" rx=\"14\" fill=\"#fbe4b8\"/><circle cx=\"192\" cy=\"23\" r=\"13\" fill=\"#ffbc72\"/><path stroke=\"#ae684e\" stroke-width=\"5\" d=\"M20 83H220\"/><path fill=\"#b45245\" d=\"M60 16H180V82H60z\"/><path fill=\"#fff9e0\" d=\"M65 10Q92 6 120 20Q148 6 175 10V73Q143 70 120 79Q95 70 65 73Z\"/><path stroke=\"#be8450\" stroke-width=\"3\" d=\"M120 20V79M76 30l32 4M76 42l32 4M132 34l30-4M132 46l30-4\"/></svg>",
+        "text": "书签夹在新年计划那一页。页角写着：把书放回电脑桌，明天接着看。"
+      }
+    },
+    "鼠标": {
+      "id": "mouse",
+      "w": 0.45,
+      "h": 0.65,
+      "range": 1
+    },
+    "枕头": {
+      "id": "pillow",
+      "w": 0.85,
+      "h": 0.55,
+      "range": 1
+    },
+    "杯": {
+      "id": "cup",
+      "w": 0.55,
+      "h": 0.55,
+      "range": 1
+    },
+    "遥控器": {
+      "id": "remote",
+      "w": 0.35,
+      "h": 0.75,
+      "range": 1
+    },
+    "浴巾": {
+      "id": "towel",
+      "w": 0.7,
+      "h": 0.5,
+      "range": 1
+    }
+  }
+}

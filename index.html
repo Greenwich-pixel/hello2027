@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今夜不出门</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#090f25; color:#fff4dc; display:grid; min-height:100dvh; place-items:center;
+    font-family:"Microsoft YaHei",sans-serif }
+  main { width:min(100vw,177.7778dvh); aspect-ratio:16/9; position:relative; overflow:hidden; container-type:inline-size }
+  .art { position:absolute; inset:0; width:100%; height:100% }
+  section { position:absolute; left:9%; top:27%; width:43%; text-shadow:0 .3cqw 1cqw #121738 }
+  .date { display:flex; align-items:center; gap:1.1cqw; font:bold 1.1cqw Georgia; letter-spacing:.28cqw; color:#ffce8f }
+  .date::before { content:""; width:3cqw; border-top:1px solid }
+  h1,h2 { font:900 7.15cqw/1.28 "STKaiti","KaiTi","SimSun",serif; letter-spacing:.22cqw; margin:1.5cqw 0 2.5cqw; outline:none }
+  h2 { font-size:5.3cqw; margin-bottom:2.4cqw }
+  button { cursor:pointer; border:1px solid #ffe6b5; color:#36283c; background:#ffd394; border-radius:3cqw;
+    display:flex; align-items:center; gap:1.3cqw; padding:1.2cqw 2.3cqw; font:bold 1.65cqw "Microsoft YaHei",sans-serif;
+    letter-spacing:.18cqw; box-shadow:0 .32cqw #b9785c,0 .6cqw 2cqw #0c133855 }
+  button:hover { background:#ffe6b4 }
+  button:active { transform:translateY(.18cqw) }
+  button:focus-visible { outline:.22cqw solid white; outline-offset:.5cqw }
+  button svg { width:2.3cqw }
+  small { display:block; margin-top:1.8cqw; font-size:1.15cqw; letter-spacing:.12cqw; color:#e0e6ff }
+  ul { list-style:none; padding:0; display:flex; gap:1.5cqw }
+  li { font:bold 1.65cqw "Microsoft YaHei"; padding:1.5cqw 2cqw; border-top:2px solid #96daff; background:#121938b0 }
+  li+li { border-color:#ffb1bb }
+  #select { top:8%; left:7%; width:44% }
+  h2 { font-size:4cqw; margin:1cqw 0 1.6cqw }
+  .looks { display:flex; gap:1.5cqw }
+  .look { width:19cqw; text-align:center; background:#20294bf5; border:.16cqw solid #888db2;
+    border-radius:1.6cqw; padding:1cqw; font:bold 1.6cqw "Microsoft YaHei"; user-select:none }
+  /* Keep both cards above the previous screen’s start button. */
+  #select { top:5% }
+  #select h2 { margin:.6cqw 0 1cqw }
+  #select .look svg { width:9cqw }
+  #select .look { cursor:pointer }
+  #select .look:hover { background:#38416a }
+  .look svg { display:block; margin:auto; width:13cqw }
+  .look span { display:block; font-size:1.15cqw; margin-top:.5cqw; color:#ffe2ae }
+  .look[data-owner=P1] { border-color:#96daff; background:#233f63 }
+  .look[data-owner=P2] { border-color:#ffb1bb; background:#593750 }
+  li { width:19cqw; font-size:1.3cqw; padding:1cqw; text-align:center }
+  li small { margin-top:.6cqw; font-size:1.05cqw; letter-spacing:0 }
+  #select p { font-size:1.25cqw; color:#ffe1a2 }
+  #opening { inset:0; width:100%; outline:none; background:#171b34 }
+  #opening canvas { display:block; width:100%; height:43.75cqw }
+  #opening ul { margin:0; position:absolute; inset:0 0 auto; height:43.75cqw; align-items:end;
+    justify-content:space-between; pointer-events:none; transition:opacity .25s }
+  #opening[data-window] ul { opacity:0 }
+  #opening li { background:none; border:0; width:11%; padding:0; position:relative }
+  #opening li:last-child { transform:scaleX(-1) }
+  #opening li svg { display:block; width:100%; filter:drop-shadow(0 0 .5cqw #311d4466) }
+  #opening li[data-speaking] svg { filter:drop-shadow(0 0 .6cqw #fff4ae) }
+  #opening li[data-expression="angry"] .brows { display:block }
+  #opening li[data-expression="angry"] .mouth { transform:translateY(172px) scaleY(-1) }
+  #opening footer { height:12.5cqw; background:linear-gradient(115deg,#252542,#13192f);
+    border-top:.22cqw solid #d8a572; padding:2cqw 5cqw }
+  #opening footer { position:relative; padding:1.6cqw 5cqw; user-select:none }
+  #opening li:not([data-speaking]) svg { filter:brightness(.70) saturate(.72) }
+  #opening .speaker { display:flex; align-items:center; gap:1cqw; font-size:1.6cqw; color:#ffd499; letter-spacing:.2cqw }
+  .speaker::after { content:""; width:8cqw; height:1px; background:linear-gradient(90deg,#ffc880,transparent) }
+  #opening .speech { font-size:1.85cqw; line-height:1.55; margin:.65cqw 0 0; max-height:5.8cqw; overflow:auto }
+  #opening .continue { position:absolute; right:4cqw; bottom:1.05cqw; font-size:1.15cqw; color:#f8d8aa }
+  #opening footer[data-line] { cursor:pointer }
+  #opening footer:not([data-line]) .continue { display:none }
+</style>
+<link rel="stylesheet" href="./src/ui.css">
+<main>
+  <svg class="art" aria-hidden="true" viewBox="0 0 1280 720">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1">
+        <stop stop-color="#111937"/><stop offset=".52" stop-color="#374781"/><stop offset=".83" stop-color="#be8196"/><stop offset="1" stop-color="#ffbd90"/>
+      </linearGradient>
+      <linearGradient id="shade"><stop stop-color="#111936" stop-opacity=".68"/><stop offset="1" stop-color="#17214b" stop-opacity="0"/></linearGradient>
+      <radialGradient id="room" cy=".78" r=".88"><stop stop-color="#fff3af"/><stop offset=".63" stop-color="#ffb56e"/><stop offset="1" stop-color="#aa5156"/></radialGradient>
+      <radialGradient id="halo"><stop stop-color="#ffde9e" stop-opacity=".36"/><stop offset="1" stop-color="#f9b16b" stop-opacity="0"/></radialGradient>
+      <pattern id="windows" width="53" height="50" patternUnits="userSpaceOnUse">
+        <path fill="#8285ae" opacity=".45" d="M2 0h13v16H2zM25 25h13v16H25z"/>
+        <path fill="#ffcc99" d="M25 0h13v16H25z"/>
+      </pattern>
+      <pattern id="snow" width="347" height="271" patternUnits="userSpaceOnUse">
+        <g fill="#fffaf2"><circle cx="17" cy="130" r="2"/><circle cx="174" cy="72" r="1.5"/><circle cx="66" cy="24" r="1"/>
+        <circle cx="304" cy="214" r="2.5"/><circle cx="227" cy="161" r="1.2"/><circle cx="89" cy="254" r="1.5"/></g>
+      </pattern>
+      <path id="blocks" d="M0 530h75v50h40V484h80v93h63v-47h86v80h29v-62h75v64h58v-95h63v50h58v-80h78v233H0Z"/>
+      <path id="star" d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12" fill="#ffe6ab"/>
+      <g id="cup"><path d="M28 3q23-3 14 12q-4 6-15 6" stroke="currentColor" stroke-width="5" fill="none"/><path d="M0 0h32l-3 24q-13 7-26 0z" fill="currentColor"/><path d="M15-8q-8-8 0-17t0-16" stroke="#fff8db" stroke-width="3" fill="none" opacity=".8"/></g>
+    </defs>
+    <path fill="url(#sky)" d="M0 0h1280v720H0z"/>
+    <circle cx="590" cy="127" r="140" fill="url(#halo)"/>
+    <path d="M594 86a39 39 0 1 0 36 55a43 43 0 0 1-36-55" fill="#fff0bd"/>
+    <g fill="#53588a"><path d="M0 464h130v37h80v-60h58v91h207v-73h61v35h39v-64h36v80h76v210H0z"/>
+      <path d="M386 566l23-202 25 202M390 446h40v10h-40z"/><path d="M409 365v-47" stroke="#53588a" stroke-width="4"/></g>
+    <circle cx="409" cy="318" r="3" fill="#ffa693"/>
+    <use href="#blocks" fill="#333961"/><use href="#blocks" fill="url(#windows)" opacity=".65"/>
+    <path fill="#192245" d="M0 625h110v35h66v-54h100v75h58v-38h86v31h142v-56h84v-48h70v150H0z"/>
+    <path fill="url(#shade)" d="M0 0h755v720H0z"/>
+    <use href="#star" x="142" y="100"/><use href="#star" x="526" y="209"/><use href="#star" x="611" y="370"/>
+    <!-- Warm apartment window, seen from across the street. -->
+    <path d="M697 0h583v720H697z" fill="#272746"/>
+    <path d="M715 0v720m531-720v720" stroke="#49405c" stroke-width="10"/>
+    <path d="M655 62h625v71H655z" fill="#101633"/>
+    <path d="M649 56q6-12 61-10h570v23H649z" fill="#b5c2e0"/>
+    <circle cx="986" cy="377" r="387" fill="url(#halo)"/>
+    <rect x="760" y="164" width="439" height="407" fill="url(#room)" stroke="#15162a" stroke-width="23"/>
+    <path d="M762 285h432M762 291h432" stroke="#a04e55" opacity=".45" stroke-width="3"/>
+    <path fill="#a75450" d="M1006 339h76v65h-76z"/><path fill="#ffd489" d="M1012 345h64v53h-64z"/>
+    <path fill="#d97b5b" d="M1012 398l25-34 19 20 8-12 12 21v5z"/>
+    <path d="M891 164v148" stroke="#583347" stroke-width="4"/>
+    <circle cx="891" cy="350" r="105" fill="url(#halo)"/>
+    <circle cx="891" cy="348" r="17" fill="#fffbd4"/>
+    <path d="M843 347q12-39 48-40t48 40z" fill="#783649"/>
+    <path d="M769 180q185 140 423-5" fill="none" stroke="#713848" stroke-width="3"/>
+    <g fill="#fff9b7"><circle cx="832" cy="218" r="6"/><circle cx="876" cy="234" r="6"/><circle cx="926" cy="246" r="6"/><circle cx="1018" cy="250" r="6"/><circle cx="1070" cy="239" r="6"/><circle cx="1124" cy="217" r="6"/></g>
+    <path fill="#72364c" d="M758 161h84q-6 160-50 234l34 177h-68zM1199 161h-81q4 149 53 236l-39 175h67z"/>
+    <path fill="#a95055" d="M775 163h32l-27 220zM1151 163h34l-4 218z"/>
+    <g fill="#513147">
+      <path d="M1100 532q0-95-13-133 32 36 19 133M1097 472q-46-8-53-43 42 2 53 43M1104 487q10-52 52-54-1 34-52 54M1096 439q-42-4-39-40 32 8 39 40M1101 448q-3-47 34-67 5 39-34 67"/>
+      <path d="M1067 496h68l-10 63h-48zM807 531h262v35H807z"/>
+    </g>
+    <use href="#cup" x="868" y="502" color="#b34a48"/><use href="#cup" x="925" y="502" color="#476178"/>
+    <path d="M979 164v406M753 277h445" stroke="#392134" stroke-width="13"/>
+    <path d="M742 569h478" stroke="#12162c" stroke-width="25"/>
+    <path d="M733 558h495" stroke="#ced3e8" stroke-width="10" stroke-linecap="round"/>
+    <path d="M664 592h616v128H664z" fill="#151a35"/>
+    <path d="M665 603h615" stroke="#747ba2" stroke-width="7"/>
+    <path d="M0 0h1280v720H0z" fill="url(#snow)" opacity=".62"/>
+  </svg>
+  <section id="home">
+    <div class="date">2026 · 12 · 31</div>
+    <h1>今夜不出门</h1>
+    <button id="start" type="button" disabled>
+      <svg viewBox="0 0 32 24" aria-hidden="true" fill="currentColor">
+        <circle cx="10" cy="6" r="5"/><circle cx="23" cy="7" r="4"/>
+        <path d="M0 22a10 10 0 0 1 20 0zM22 22q0-5-4-8 12-5 14 8z"/>
+      </svg>
+      本地双人游戏
+    </button>
+    <small>一台电脑 · 一副键鼠 · 两个人</small>
+  </section>
+  <section id="select" hidden>
+    <div class="date">本地双人游戏</div>
+    <h2 tabindex="-1">角色选择</h2>
+    <div class="looks"></div>
+    <ul aria-label="玩家席位">
+      <li>P1　键盘<small>方向键 / WASD 选择 · F / 空格确认</small></li>
+      <li>P2　鼠标<small>左键选择 · 右键确认</small></li>
+    </ul>
+    <p role="status">各选一款不同的外观，双方确认后进入开场。</p>
+  </section>
+  <section id="opening" hidden tabindex="-1" aria-label="出租屋开场">
+    <canvas width="1280" height="560" aria-label="出租屋全景"></canvas>
+    <ul aria-label="开场角色"></ul>
+    <footer aria-live="polite" aria-atomic="true">
+      <strong class="speaker"></strong>
+      <p class="speech"></p>
+      <span class="continue">左键 / 空格　继续 ▸</span>
+    </footer>
+  </section>
+  <section id="boards" hidden tabindex="-1" aria-label="双人合作">
+    <article data-side="P1">
+      <header><b>P1</b>客厅 · 开放式厨房 · 浴室</header>
+      <canvas aria-label="P1 左侧房间"></canvas>
+      <footer><b>键盘</b><span></span></footer>
+    </article>
+    <aside aria-label="双人状态">
+      <div class="personal" data-player="P1"></div>
+      <div class="shared" aria-live="polite"></div>
+      <div class="personal" data-player="P2"></div>
+    </aside>
+    <article data-side="P2">
+      <header><b>P2</b>双人卧室 · 电脑室</header>
+      <canvas aria-label="P2 右侧房间"></canvas>
+      <footer><b>鼠标</b><span></span></footer>
+    </article>
+  </section>
+</main>
+<script type="module" src="./src/main.js"></script>
+</html>

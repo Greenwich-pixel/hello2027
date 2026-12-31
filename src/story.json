@@ -1,0 +1,21 @@
+{
+  "names": { "blue": "蓝衫", "peach": "桃衫" },
+  "opening": {
+    "background": "scene-001",
+    "first": "invite",
+    "lines": {
+      "invite": { "speaker": "P1", "portrait": "P1", "expression": "normal", "text": "今年也去河边看烟花吧？围巾我都找好了。", "next": "reply" },
+      "reply": { "speaker": "P2", "portrait": "P2", "expression": "angry", "text": "可你答应过，今晚陪我在家跨年的。", "next": null }
+    },
+    "end": "scene-002"
+  },
+  "ending": {
+    "background": "scene-003",
+    "first": "window",
+    "lines": {
+      "window": { "speaker": "P2", "portrait": "P2", "expression": "normal", "text": "快看，坐在这儿也能看见河边的烟花！", "next": "scarf" },
+      "scarf": { "speaker": "P1", "portrait": "P1", "expression": "normal", "text": "那条围巾够长，咱俩一起围吧。", "next": null }
+    },
+    "end": "ending-complete"
+  }
+}
