@@ -1,4 +1,6 @@
 const sides=['P1','P2'];
+export const ammoLimit=999;
+const ammoPickup=10;
 const opposite={P1:'P2',P2:'P1'};
 const points={
   P1:[{x:9,y:10},{x:11,y:8},{x:12,y:12}],
@@ -49,10 +51,14 @@ export function bindAmmo(view,run,house){
     if(index<0)return;
     const stone=state.targets[index], player=state[a.id], receiver=state[opposite[a.id]];
     const foot=player.position;
-    if(player.reading||player.down||receiver.ammo>=5||
+    if(player.reading||player.down||receiver.ammo>=ammoLimit||
        Math.hypot(foot.x-stone.x,foot.y-stone.y)>stone.range+1e-9||!house.clearSight(foot,stone))return;
     state.targets.splice(index,1);
-    receiver.ammo++;
+    const before=receiver.ammo;
+    receiver.ammo=Math.min(ammoLimit,receiver.ammo+ammoPickup);
+    view.dispatchEvent(new CustomEvent('ammo-supplied',{detail:{
+      runId:run.runId,by:a.id,amount:receiver.ammo-before,attempt:state.battleAttempt
+    }}));
     render();
     timers[a.id]=setTimeout(()=>spawn(a.id),4000);
   }

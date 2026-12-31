@@ -119,6 +119,9 @@ export function bindCombat(view,run,house){
         const t=Math.max(0,Math.min(distance,dx*direction.x+dy*direction.y));
         if(Math.hypot(dx-t*direction.x,dy-t*direction.y)<=1.15){
           state.bossHp--;
+          view.dispatchEvent(new CustomEvent('boss-hit',{detail:{
+            runId:run.runId,by:side,attempt:state.battleAttempt
+          }}));
           return false;
         }
       }

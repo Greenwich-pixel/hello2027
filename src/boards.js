@@ -9,7 +9,7 @@ function createTaskClock(view) {
   display.setAttribute('role','timer');
   display.setAttribute('aria-label','任务用时');
   const times=new Map();
-  let level, start, timeout;
+  let level, attempt, start, timeout;
   function refresh(){
     clearTimeout(timeout);
     const elapsed=performance.now()-start;
@@ -21,8 +21,9 @@ function createTaskClock(view) {
   }
   function update(snapshot){
     if(snapshot.battlePending)return;
-    if (level!==snapshot.level){
+    if (level!==snapshot.level||(snapshot.level===3&&attempt!==snapshot.battleAttempt)){
       level=snapshot.level;
+      attempt=snapshot.battleAttempt;
       start=performance.now();
       times.delete(level);
       refresh();

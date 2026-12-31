@@ -3,6 +3,8 @@ import { bindLevel2 } from './level2.js';
 import { bindAmmo } from './ammo.js';
 import { bindCombat, shotRange } from './combat.js';
 import { bindVictory } from './victory.js';
+import { paintFestiveRoom,showEnding } from './ending.js';
+import { bindResults } from './result.js';
 import { createInventory,loadItems } from './items.js';
 import { loadReading,bindInteraction } from './interaction.js';
 import { bindInput } from './input.js';
@@ -11,7 +13,7 @@ import { loadStory, playDialogue } from './dialogue.js';
 import { loadHouse } from './room.js';
 
 // The panorama uses house coordinates throughout. The lower four rows belong to the story UI.
-export function paintHouse(canvas, house, players, items = house.data.points.filter(p=>!p.name.endsWith('落点')), camera=null) {
+export function paintHouse(canvas, house, players, items = house.data.points.filter(p=>!p.name.endsWith('落点')), camera=null, festive=false) {
   const {data:d}=house, S=d.scale;
   canvas.width=(camera?.width??d.width)*S;
   canvas.height=d.height*S;
@@ -199,6 +201,7 @@ export function paintHouse(canvas, house, players, items = house.data.points.fil
   for(const shot of camera?.projectiles??[]){
     if(shot.side===camera.id)dot(shot.x*S,shot.y*S,6,'#fff1a6');
   }
+  if(festive)paintFestiveRoom(c,d);
   for(const p of players)place(p.position??d.spawns[p.id],()=>{
     const pos=p.position??d.spawns[p.id];
     const dir=pos.facing==='left'?-1:1;
@@ -210,6 +213,18 @@ export function paintHouse(canvas, house, players, items = house.data.points.fil
       const k=Math.min(1,pos.y*S/66);
       c.scale(k,k);
     }
+    if(p.seated){
+      dot(0,-1,16,'#53344244');
+      const lean=p.id==='P1'?3:-3;
+      rect(-16,-13,25,12,navy,6);
+      rect(-12,-30,26,22,p.coat,8);
+      dot(lean,-38,18,p.hair);
+      dot(lean-5,-36,13,'#ffddbb');
+      dot(lean-13,-38,2,ink);
+      dot(lean-5,-38,2,ink);
+      rect(-13,-25,27,5,'#ad3e4c',2);
+      return;
+    }
     dot(0,-4,15,'#53344244');
     for(const x of [-10,2])rect(x,-12,8,12,navy,3);
     rect(-14,-34,28,25,p.coat,8);dot(0,-44,21,p.hair);dot(dir*5,-41,15,'#ffddbb');
@@ -218,19 +233,6 @@ export function paintHouse(canvas, house, players, items = house.data.points.fil
     if(camera && pos.y*S<94)c.translate(pos.x-camera.x<camera.width/2?42:-42,48);
     rect(-18,-91,36,21,navy,9);
     c.fillStyle=paper;c.font='bold 13px sans-serif';c.textAlign='center';c.fillText(p.id,0,-76);
-  });
-}
-
-export function showEnding(boardView,run,house,players,story){
-  const view=document.querySelector('#opening');
-  boardView.hidden=true;
-  view.hidden=false;
-  view.dataset.phase='scene-003';
-  paintHouse(view.querySelector('canvas'),house,players,run.boards.state.items);
-  view.focus();
-  playDialogue(view,story,'ending',phase=>{
-    run.phase=phase;
-    view.dataset.phase=phase;
   });
 }
 
@@ -269,12 +271,13 @@ export async function showOpening(run,looks,portrait) {
     const boardView=document.querySelector('#boards');
     run.inventory=createInventory(run,house,definitions,reading);
     run.controls=bindInput(boardView,run,house);
+    bindResults(boardView,run);
     run.disposeLevel2=bindLevel2(boardView,run,house,goals.targets);
     run.disposeAmmo=bindAmmo(boardView,run,house);
     run.disposeCombat=bindCombat(boardView,run,house);
     run.disposeInteraction=bindInteraction(boardView,run,house,reading);
     run.disposeLevel1=bindLevel1(boardView,run,goals);
-    run.disposeVictory=bindVictory(boardView,run,house,()=>showEnding(boardView,run,house,players,story));
+    run.disposeVictory=bindVictory(boardView,run,house,()=>showEnding(boardView,run,house,players,story,paintHouse));
     view.hidden=true;
     view.dispatchEvent(new CustomEvent('dialogue-end',{
       bubbles:true,detail:{runId:run.runId,phase:next,positions}

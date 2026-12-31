@@ -1,4 +1,5 @@
 import {animateThrow} from './throw.js';
+import {ammoLimit} from './ammo.js';
 export async function loadReading(){
   const response=await fetch(new URL('./reading.json',import.meta.url),{cache:'no-cache'});
   if(!response.ok)throw new Error('阅读配置加载失败 '+response.status);
@@ -14,7 +15,7 @@ function actionFor(t,p,other,level){
   if(t.enabled===false)return;
   if(t.kind==='throw')return level>=2&&held?'throw':null;
   if(t.kind==='slot')return level>=2&&held===t.accepts?'place':null;
-  if(t.kind==='stone')return level===3&&other.ammo<5?'stone':null;
+  if(t.kind==='stone')return level===3&&other.ammo<ammoLimit?'stone':null;
   if(t.reading&&(!t.pickable||!p.readIds.has(t.id)))return 'read';
   if(t.pickable&&space)return 'pickup';
 }
@@ -89,7 +90,7 @@ export function bindInteraction(view,run,house,config){
       }
       hint.hidden=!choice||p.reading===true;
       const receiver=id==='P1'?state.P2:state.P1;
-      const fullStone=state.level===3&&receiver.ammo>=5&&
+      const fullStone=state.level===3&&receiver.ammo>=ammoLimit&&
         (state.targets??[]).some(target=>target.kind==='stone'&&target.side===id&&
           Math.hypot(target.x-p.position.x,target.y-p.position.y)<=target.range&&
           house.clearSight(p.position,target));

@@ -50,7 +50,8 @@ export function bindVictory(view,run,house,onVictory){
     await pause(1000);
     run.victory=Object.freeze({
       runId:run.runId,attempt:state.battleAttempt,seconds:state.seconds,
-      items:Object.freeze(required.map(({id,x,y,slot})=>Object.freeze({id,x,y,slot}))),
+      completedLevels:Object.freeze([1,2,3]),
+      items:Object.freeze(required.map(({id,name,kind,x,y,slot})=>Object.freeze({id,name,kind,x,y,slot}))),
       furniture:Object.freeze(house.furniture.map(item=>Object.freeze(item)))
     });
     run.phase='scene-003';

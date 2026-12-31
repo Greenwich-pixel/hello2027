@@ -1,3 +1,5 @@
+import {ammoLimit} from './ammo.js';
+
 const goals = {
   1:['寻找物品','双方合计拾取不同物品'],
   2:['传递归位','把物品送到对面，放回原位'],
@@ -35,8 +37,8 @@ export function createHud(view,elapsed){
         state.bossHp===0?'战斗结束':'战斗中'):
         state.level===1?'已拾取 '+p.collected+' 件':'归位 '+p.placed+' / 3';
       slots.replaceChildren(...[0,1,2].map(i=>element('span',p.carried[i]??'—',p.carried[i]?'filled':'')));
-      stats.textContent=fight&&!state.battlePending?'生命 '+p.hp+' / 3　弹药 '+p.ammo+' / 5':
-        fight&&state.ammoReady?'弹药 '+p.ammo+' / 5':'';
+      stats.textContent=fight&&!state.battlePending?'生命 '+p.hp+' / 3　弹药 '+p.ammo+' / '+ammoLimit:
+        fight&&state.ammoReady?'弹药 '+p.ammo+' / '+ammoLimit:'';
       note.classList.toggle('success',state.level===1&&p.collected>0);
       note.textContent=state.battlePending&&!state.ammoReady?'归位完成':p.task??['','寻找并拾取物品','传递物品，接收并归位','拾取发光石，为对方补给'][state.level];
     };
@@ -66,6 +68,11 @@ export function createHud(view,elapsed){
       meter('共同归位',P1.placed+P2.placed,6);
     }
     if(level===3){
+      if(state.level2Seconds!=null){
+        const elapsed=[Math.floor(state.level2Seconds/60),state.level2Seconds%60]
+          .map(n=>String(n).padStart(2,'0')).join(':');
+        shared.append(element('div','✓ 第二关 '+(P1.placed+P2.placed)+'/6 · '+elapsed,'receipt'));
+      }
       if(state.battlePending){
         meter('共同归位',P1.placed+P2.placed,6);
         shared.append(element('div','归位完成 · 战斗待接入','receipt'));

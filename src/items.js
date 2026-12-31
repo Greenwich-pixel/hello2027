@@ -90,7 +90,7 @@ export function createInventory(run,house,definitions,reading){
       const to=id==='P1'?'P2':'P1';
       const end=landing(house,to,item,[...occupied(),...house.data.zones]);
       if(!end)return false;
-      item.flight={start:{...p.position},end,to};
+      item.flight={start:{...p.position},end,to,by:id};
       status='FLYING';
     }else if(action==='place'){
       if(![2,3].includes(state.level)||p.heldIds[0]!==itemId||item.holder!==id||item.slot!==a.targetId)return false;

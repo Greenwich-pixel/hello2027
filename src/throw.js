@@ -16,7 +16,7 @@ export function landing(house,to,item,occupied){
 
 export function animateThrow(view,run,id){
   const {flight,version,name,side}=run.inventory.records.get(id);
-  const {start,end,to}=flight;
+  const {start,end,to,by}=flight;
   const tag=document.createElement('span');
   tag.className='flying-item';
   tag.textContent=name;
@@ -33,6 +33,9 @@ export function animateThrow(view,run,id){
   function finish(hit){
     tag.remove();
     if(run.phase!=='scene-002'||!run.inventory.land(id,version))return;
+    if(by)view.dispatchEvent(new CustomEvent('item-transferred',{detail:{
+      runId:run.runId,itemId:id,by,attempt:run.boards.state.battleAttempt
+    }}));
     run.boards.state.transfer=hit
       ? name+' 砸中 '+to+' · 已落地可拾取'
       : name+' 已落地 · '+to+' 可拾取';
